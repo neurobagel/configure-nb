@@ -5,12 +5,17 @@
 [![Main branch checks status](https://img.shields.io/github/check-runs/neurobagel/configure-nb/main?style=flat-square&logo=github)](https://github.com/neurobagel/configure-nb/actions?query=branch:main)
 [![Tests status](https://img.shields.io/github/actions/workflow/status/neurobagel/configure-nb/test.yaml?branch=main&style=flat-square&logo=github&label=tests)](https://github.com/neurobagel/configure-nb/actions/workflows/test.yaml)
 [![Codecov](https://img.shields.io/codecov/c/github/neurobagel/configure-nb?token=Vn1do0lrCl&style=flat-square&logo=codecov&link=https%3A%2F%2Fcodecov.io%2Fgh%2Fneurobagel%2Fconfigure-nb)](https://app.codecov.io/gh/neurobagel/configure-nb)
-[![Python versions static](https://img.shields.io/badge/python-3.10--3.14-blue?style=flat-square&logo=python)](https://www.python.org)
+[![Python versions static](https://img.shields.io/badge/python-3.11--3.14-blue?style=flat-square&logo=python)](https://www.python.org)
 [![PyPI - Version](https://img.shields.io/pypi/v/configure-nb?style=flat-square&logo=pypi&link=https%3A%2F%2Fimg.shields.io%2Fpypi%2Fv%2Fconfigure-nb)](https://pypi.org/project/configure-nb/)
 [![License](https://img.shields.io/github/license/neurobagel/configure-nb?style=flat-square&color=purple&link=LICENSE)](LICENSE)
 [![OpenSSF Scorecard](https://img.shields.io/ossf-scorecard/github.com/neurobagel/configure-nb?style=flat-square&label=openssf%20scorecard)](https://scorecard.dev/viewer/?uri=github.com/neurobagel/configure-nb)
 
 </div>
+
+> [!IMPORTANT]
+> **Development of this repo has moved to the Neurobagel monorepo, [neurobagel/neurobagel](https://github.com/neurobagel/neurobagel)**, in the [`tools/configure-nb`](https://github.com/neurobagel/neurobagel/tree/main/tools/configure-nb) folder.
+> The [neurobagel/configure-nb](https://github.com/neurobagel/configure-nb) repository is now a read-only mirror of that folder: please open issues and pull requests in the monorepo.
+> To contribute, see [Working in the monorepo](#working-in-the-monorepo).
 
 Configuration wizard for a Neurobagel deployment.
 
@@ -51,3 +56,24 @@ uv run pre-commit install
 ```
 
 pre-commit will now run automatically whenever you run `git commit`.
+
+## Working in the monorepo
+
+Development happens in the Neurobagel monorepo ([neurobagel/neurobagel](https://github.com/neurobagel/neurobagel)), in `tools/configure-nb`; [neurobagel/configure-nb](https://github.com/neurobagel/configure-nb) is a read-only mirror of that folder. Clone the monorepo to make changes:
+
+```bash
+git clone https://github.com/neurobagel/neurobagel.git
+cd neurobagel
+```
+
+Differences from the instructions above: the Python versions CI tests are listed in `.github/workflows/test.yaml` (in this folder); pin one of them, because uv otherwise picks whatever Python it finds. Run the commands from `tools/configure-nb`.
+
+From the monorepo root:
+
+```bash
+cd tools/configure-nb
+uv sync --python 3.12 --group dev
+uv run --python 3.12 pytest
+```
+
+Commit hooks: run `pre-commit install` once at the monorepo root; the root `.pre-commit-config.yaml` has this tool's hooks, with this folder's config files. Pull request titles must be conventional commits, and releases (tags `configure-nb-v<version>`) are made from the monorepo; see [DEVELOPING.md](https://github.com/neurobagel/neurobagel/blob/main/DEVELOPING.md).
